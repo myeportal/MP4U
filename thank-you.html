@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thank You — AI Reality Ebook</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="site-shell">
+      <section class="section container" style="min-height: 100vh; display: grid; place-items: center;">
+        <div class="closing-panel fade-up is-visible" style="max-width: 760px; width: 100%;">
+          <p class="eyebrow">ACCESS GRANTED</p>
+          <h1 style="margin: 0 auto 1rem; max-width: 12ch; font-size: clamp(2.5rem, 6vw, 4.5rem); letter-spacing: -0.04em;">Thanks. Your operator brief is ready.</h1>
+          <p id="thank-you-copy" class="lead" style="margin-inline: auto;">
+            Your download gate is complete. Grab the ebook below, then decide whether you want the $17 guide as your next step.
+          </p>
+          <div class="cta-row center" style="margin: 2rem 0 1rem;">
+            <a class="btn btn-primary" href="ebook.html" download>Download ebook.html</a>
+            <a class="btn btn-secondary" href="ebook.md" download>Download ebook.md</a>
+          </div>
+          <div class="cta-row center">
+            <a class="btn btn-secondary" href="index.html">Back to landing page</a>
+            <a class="btn btn-primary" href="YOUR_STRIPE_CHECKOUT_URL" id="thank-you-offer">Buy the $17 guide</a>
+          </div>
+          <p class="form-note" style="margin-top: 1.25rem;">
+            Swap the Stripe placeholder with your live checkout link. If you wire a real backend, this page can also verify tokenized access or signed download URLs.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        const lead = JSON.parse(localStorage.getItem("aiRealityCurrentLead") || "null");
+        const copy = document.getElementById("thank-you-copy");
+        const offer = document.getElementById("thank-you-offer");
+
+        if (lead && lead.name) {
+          copy.textContent = `${lead.name}, your download gate is complete. Grab the ebook below, then decide whether you want the $17 guide as your next step.`;
+        }
+
+        if (offer && offer.getAttribute("href") === "YOUR_STRIPE_CHECKOUT_URL") {
+          offer.addEventListener("click", function (event) {
+            event.preventDefault();
+            alert("Replace YOUR_STRIPE_CHECKOUT_URL in thank-you.html with your Stripe checkout URL.");
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
